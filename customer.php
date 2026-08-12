@@ -1,7 +1,11 @@
 
 
 <?php
-include 'connect.php';
+require_once __DIR__ . '/connect.php';
+
+if (!isset($conn) || !$conn) {
+    die('Database connection unavailable.');
+}
 
 $totalCustomers = 0;
 $customersResult = mysqli_query($conn, 'SELECT * FROM customers ORDER BY id DESC');
@@ -13,10 +17,12 @@ if ($countResult) {
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Customer Management</title>
 
 <link rel="stylesheet"
@@ -209,13 +215,13 @@ body {
             <?php if ($customersResult && mysqli_num_rows($customersResult) > 0): ?>
                 <?php while ($customer = mysqli_fetch_assoc($customersResult)): ?>
                     <tr>
-                        <td><?php echo $customer['id']; ?></td>
-                        <td><?php echo htmlspecialchars($customer['name']); ?></td>
-                        <td><?php echo htmlspecialchars($customer['email']); ?></td>
-                        <td><?php echo htmlspecialchars($customer['mobile']); ?></td>
-                        <td><?php echo htmlspecialchars($customer['address']); ?></td>
+                        <td><?php echo (int) $customer['id']; ?></td>
+                        <td><?php echo htmlspecialchars($customer['name'] ?? '', ENT_QUOTES, 'UTF-8'); ?></td>
+                        <td><?php echo htmlspecialchars($customer['email'] ?? '', ENT_QUOTES, 'UTF-8'); ?></td>
+                        <td><?php echo htmlspecialchars($customer['mobile'] ?? '', ENT_QUOTES, 'UTF-8'); ?></td>
+                        <td><?php echo htmlspecialchars($customer['address'] ?? '', ENT_QUOTES, 'UTF-8'); ?></td>
                         <td>
-                            <a href="edit_customer.php?id=<?php echo $customer['id']; ?>" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a href="edit_customer.php?id=<?php echo (int) $customer['id']; ?>" class="btn btn-sm btn-outline-primary">Edit</a>
                         </td>
                     </tr>
                 <?php endwhile; ?>
