@@ -331,8 +331,8 @@
                 </li>
 
                 <li class="nav-item ms-3">
-                    <a href="login.php" class="btn btn-book">
-                        Login
+                    <a href="dashboard.php" class="btn btn-book">
+                        Dashboard
                     </a>
                 </li>
 

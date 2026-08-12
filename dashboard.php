@@ -412,11 +412,6 @@ $totalStaff = mysqli_num_rows($result);
             <span>Reports</span>
         </a>
 
-        <a href="logout.php">
-            <i class="bi bi-box-arrow-right"></i>
-            <span>Logout</span>
-        </a>
-
     </div>
 
 </div>
